@@ -256,9 +256,12 @@
     .v-page .gal__intro .v-label { grid-column: 1; grid-row: 1; margin-bottom: 0; }
     .v-page .gal__intro h1 { grid-column: 1; grid-row: 2; max-width: 22ch; }
     .v-page { --v-section: clamp(2.5rem, 5vw, 4rem); }
-    .v-page .gal__intro p { grid-column: 2; grid-row: 1 / span 2; align-self: start; margin-top: 0; max-width: 34ch; }
-    .v-page .gal__intro .gal__price { grid-column: 2; grid-row: 3; margin-top: 0; }
-    .v-page .gal__intro .v-btn { grid-column: 2; grid-row: 4; justify-self: start; margin-top: var(--v-3); }
+    .v-page .gal__intro .gal__lead { grid-column: 2; grid-row: 1 / span 2; align-self: start; display: grid; justify-items: start; gap: var(--v-4); }
+    .v-page .gal__intro .gal__lead p { margin-top: 0; max-width: 34ch; }
+    .v-page .gal__intro .gal__price { margin-top: 0; }
+    .v-page .gal__intro .v-btn { margin-top: 0; }
+    .v-page #zapis .close { min-height: 0; }
+    .v-page #zapis .close__inner { padding-top: var(--v-7); }
     .v-page .work { width: auto; min-width: 0; }
     .v-page .work__card img { max-height: 38svh; object-fit: cover; }
   }
@@ -300,9 +303,9 @@
             <div class="gal__intro" data-v-cue="0 1 0 0">
               <span class="v-label"><span class="only-touch">ВедьМы · </span>Студия маникюра</span>
               <h1 class="v-display nd nd--xl">Маникюр и педикюр в Мытищах – цена до записи</h1>
-              <p>Работы как есть: пять последних, под каждой время и цена. Запись на ближайшие три дня.</p>
+              <div class="gal__lead"><p>Работы как есть: пять последних, под каждой время и цена. Запись на ближайшие три дня.</p>
               <div class="gal__price"><b>2900&nbsp;₽</b><span>маникюр с гель-лаком, 90 минут</span></div>
-              <a class="v-btn" href="zapis.html">Записаться</a>
+              <a class="v-btn" href="zapis.html">Записаться</a></div>
             </div>
 
             <figure class="work" data-work="Чёрный">
