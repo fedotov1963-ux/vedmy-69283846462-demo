@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Онлайн-запись · студия маникюра «ВедьМы»</title>
+<meta name="description" content="Запишитесь онлайн в студию «ВедьМы» (Мытищи): выберите услугу, день и свободное окно — займёт минуту. пр-т Астрахова, 5, Мытищи.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="assets/fonts/tenor-sans-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/onest-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27%232e6f68%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vibe.css">
+<style>
+  html, body { margin: 0; background: #edf1f3; }
+
+  /* ---- тема: шесть цветов, два шрифта ------------------------------------ */
+  .v-page {
+    --v-canvas: #edf1f3; --v-surface: #ffffff;
+    --v-ink: #1d242b; --v-ink-soft: #5f6a74;          /* 6,1:1 на бежевом */
+    --v-accent: #2e6f68; --v-accent-ink: #f2fbfa;
+    --v-accent-deep: #235850;                           /* акцент для мелкого текста */
+    --v-font-display: "Tenor Sans", "Georgia", serif;
+    --v-font-text: "Onest", "Segoe UI", system-ui, sans-serif;
+    --v-shadow-color: 46 78 74;
+    --v-e1: 0 1px 2px rgb(var(--v-shadow-color) / .08), 0 8px 22px rgb(var(--v-shadow-color) / .10);
+    --v-e2: 0 2px 6px rgb(var(--v-shadow-color) / .10), 0 22px 54px rgb(var(--v-shadow-color) / .16);
+    --v-radius: 8px;
+    --v-track-tight: -0.01em;
+    /* мелкие кегли не ниже 13 и 15 px */
+    --v-t-xs: clamp(0.8125rem, 0.79rem + 0.15vw, 0.85rem);
+    --v-t-sm: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+  }
+  /* Tenor Sans существует только в 400: дисплей без искусственной жирности */
+  .nd { font-weight: 400; letter-spacing: -0.01em; }
+  .nd--xl { font-size: var(--v-t-3xl); line-height: 1.02; }
+  .nd--lg { font-size: var(--v-t-2xl); line-height: 1.08; }
+  .nd--md { font-size: var(--v-t-xl); line-height: 1.14; }
+  .nd--sm { font-size: var(--v-t-lg); line-height: 1.2; }
+  @media (max-width: 700px) { .nd--xl { font-size: var(--v-t-2xl); } .nd--lg { font-size: var(--v-t-xl); } }
+
+
+  /* ---- шапка ------------------------------------------------------------ */
+  .bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between;
+    padding: var(--v-3) var(--v-gutter); gap: var(--v-4);
+    background: rgb(237 241 243 / .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--v-hair); }
+  .bar__mark { font-family: var(--v-font-display); font-size: var(--v-t-lg); letter-spacing: .02em; text-decoration: none;
+    display: inline-flex; align-items: center; gap: .55em; min-height: 44px; white-space: nowrap; }
+  .bar__mark i { width: .7em; height: .7em; border-radius: 50%; background: var(--v-accent); display: inline-block; }
+  .bar__right { display: flex; align-items: center; gap: var(--v-4); }
+  .bar__tel { text-decoration: none; font-weight: 600; font-size: var(--v-t-sm); display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--v-2); }
+  @media (max-width: 700px) {
+    .bar { padding-inline: 10px; gap: 6px; }
+    .bar__tel { display: none; }
+    .bar .v-btn { padding: 0 .75em; min-height: 42px; font-size: clamp(10px, 3vw, 12.5px); }
+    .bar__right { gap: 6px; min-width: 0; }
+    .bar__mark { font-size: clamp(15px, 4.4vw, 18px); }
+  }
+
+  /* ---- каркас страницы --------------------------------------------------- */
+  .page { padding: clamp(6.5rem, 14vh, 9rem) 0 var(--v-8); }
+  .page__head { max-width: 46rem; margin-bottom: var(--v-7); }
+  .page__head .v-lede { margin-top: var(--v-4); color: var(--v-ink); opacity: .9; }
+  .page__grid { display: grid; grid-template-columns: 1.5fr .8fr; gap: var(--v-8); align-items: start; }
+
+  /* ---- форма ------------------------------------------------------------- */
+  .form { display: grid; gap: var(--v-5); }
+  .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--v-4); }
+  .form__row--wide { grid-template-columns: 1fr; }
+  .field { display: grid; gap: .5em; }
+  .field .v-label { padding-left: .2em; }
+  .field input, .field select, .field textarea {
+    width: 100%; font: inherit; font-size: var(--v-t-base); color: var(--v-ink); background: var(--v-surface);
+    border: 1px solid var(--v-hair-strong); border-radius: 8px; padding: .8em 1.1em; min-height: 3.25rem; outline: none; }
+  .field textarea { min-height: 6.5rem; resize: vertical; }
+  .field input::placeholder, .field textarea::placeholder { color: var(--v-ink-soft); }
+  .field select { -webkit-appearance: none; appearance: none; padding-right: 2.6em; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%237a7a7a' stroke-width='1.6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 1em center; background-size: 1.1em; }
+  .field select:invalid { color: var(--v-ink-soft); }
+  .field select option { color: var(--v-ink); background: var(--v-surface); }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--v-accent); box-shadow: 0 0 0 3px rgb(var(--v-shadow-color) / .18); }
+  .field input[aria-invalid="true"] { border-color: #e08e8e; }
+  .field .v-label b { color: var(--v-ink); font-weight: 600; }
+
+  /* окна времени */
+  .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: var(--v-2); }
+  .slots button {
+    min-height: 2.9rem; border-radius: 10px; font-weight: 600; font-size: var(--v-t-sm);
+    font-variant-numeric: tabular-nums; background: var(--v-surface); border: 1px solid var(--v-hair-strong); }
+  .slots button:hover:not(:disabled) { border-color: var(--v-ink); }
+  .slots button.is-on { background: var(--v-accent); color: var(--v-accent-ink); border-color: var(--v-accent); }
+  .slots button:disabled { opacity: .32; cursor: not-allowed; text-decoration: line-through; }
+  .slots-note { font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .slots-note b { color: var(--v-ink); font-weight: 600; }
+
+  .form__foot { display: grid; gap: var(--v-3); margin-top: var(--v-1); }
+  .form__foot .v-btn { justify-content: center; min-height: 3.4rem; border: 0; }
+  .form__hint { font-size: var(--v-t-xs); color: var(--v-ink-soft); text-align: center; }
+
+  /* итог справа */
+  .aside { display: grid; gap: var(--v-6); position: sticky; top: 6rem; }
+  .sum { background: var(--v-surface); border: 1px solid var(--v-hair); border-radius: var(--v-radius); padding: var(--v-6); display: grid; gap: var(--v-4); }
+  .sum h2 { font-family: var(--v-font-display); font-size: var(--v-t-lg); letter-spacing: var(--v-track-normal); }
+  .sum dl { display: grid; gap: var(--v-3); margin: 0; }
+  .sum div { display: grid; gap: .15em; }
+  .sum dt { font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; color: var(--v-ink-soft); }
+  .sum dd { margin: 0; font-weight: 600; }
+  .sum dd.is-empty { color: var(--v-ink-soft); font-weight: 500; }
+  .how { display: grid; gap: var(--v-3); }
+  .how li { display: grid; grid-template-columns: 2rem 1fr; gap: var(--v-3); align-items: start; }
+  .how .n { width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--v-hair-strong);
+    display: grid; place-items: center; font-family: var(--v-font-display); font-size: var(--v-t-xs); }
+  .how p { color: var(--v-ink-soft); font-size: var(--v-t-sm); }
+  .how b { color: var(--v-ink); font-weight: 600; }
+  .contacts { display: grid; gap: var(--v-2); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .contacts b { color: var(--v-ink); font-weight: 600; }
+  .contacts a { display: inline-flex; align-items: center; min-height: 40px; }
+
+  /* подтверждение */
+  .done { display: none; background: var(--v-surface); border: 1px solid var(--v-hair-strong); border-radius: var(--v-radius);
+    padding: var(--v-7); text-align: center; }
+  .done.is-on { display: block; }
+  .done .v-display { font-size: var(--v-t-xl); margin-bottom: var(--v-4); }
+  .done p { color: var(--v-ink-soft); max-width: 42ch; margin-inline: auto; }
+  .done p b { color: var(--v-ink); font-weight: 600; }
+  .done .v-btn { margin-top: var(--v-5); }
+  .done__demo { margin-top: var(--v-4) !important; font-size: var(--v-t-xs); }
+
+  .foot { display: flex; justify-content: space-between; gap: var(--v-4); padding: var(--v-6) 0 0; margin-top: var(--v-8);
+    border-top: 1px solid var(--v-hair); font-size: var(--v-t-xs); color: var(--v-ink-soft); flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .page__grid { grid-template-columns: minmax(0, 1fr); gap: var(--v-7); }
+    .page__grid > * { min-width: 0; }
+    .aside { position: static; }
+    .form__row { grid-template-columns: 1fr; }
+    .done { padding: var(--v-6) var(--v-5); }
+  }
+
+  /* ---- мобильная версия: всё по центру ------------------------------------ */
+  @media (max-width: 860px) {
+    .page { text-align: center; }
+    .page__head { margin-inline: auto; }
+    .page__head .v-display { font-size: 1.5rem; }
+    .page__head .v-lede { margin-inline: auto; }
+    .field .v-label { padding-left: 0; }
+    .field input, .field select, .field textarea { text-align: center; }
+    .slots-note { text-align: center; }
+    .sum dl div { justify-items: center; }
+    .how li { grid-template-columns: 1fr; justify-items: center; gap: var(--v-2); }
+    .contacts { justify-items: center; }
+    .foot { justify-content: center; }
+    .form__foot .v-btn { white-space: normal; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="v-page">
+  <div class="v-grain" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="bar__mark" href="index.html"><i aria-hidden="true"></i>ВедьМы</a>
+    <nav class="bar__right" aria-label="Быстрые ссылки">
+      <a class="bar__tel" href="tel:+79096380600">+7 (909) 638-06-00</a>
+      <a class="v-btn v-btn--ghost" href="index.html#ceny">Цены</a>
+      <a class="v-btn" href="tel:+79096380600">Позвонить</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="v-wrap">
+      <div class="page__head">
+        <h1 class="v-display nd nd--lg">Онлайн-запись</h1>
+        <p class="v-lede">Выберите услугу, день и свободное окно — займёт минуту. Приходите к своему времени, очереди нет.</p>
+      </div>
+
+      <div class="page__grid">
+        <div>
+          <form class="form" id="book" novalidate>
+            <div class="form__row">
+              <label class="field">
+                <span class="v-label"><b>Имя</b></span>
+                <input type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name" required>
+              </label>
+              <label class="field">
+                <span class="v-label"><b>Телефон</b></span>
+                <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required>
+              </label>
+            </div>
+
+            <div class="form__row">
+              <label class="field">
+                <span class="v-label"><b>Услуга</b></span>
+                <select name="service" required>
+                  <option value="" selected disabled>Выберите услугу</option>
+                  <option>Маникюр без покрытия — 1 500 ₽</option>
+                  <option>Маникюр с гель-лаком — 2 900 ₽</option>
+                  <option>Маникюр с укреплением гелем — 3 200 ₽</option>
+                  <option>Наращивание ногтей — от 4 500 ₽</option>
+                  <option>Педикюр-SMART — от 2 700 ₽</option>
+                  <option>Брови — от 800 ₽</option>
+                  <option>Ресницы 1D–4D — от 2 900 ₽</option>
+                  <option>Снятие чужого покрытия — 300 ₽</option>
+                  <option>Другое</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="v-label">Мастер</span>
+                <select name="master">
+                  <option selected>Любой свободный</option>
+                  <option>Евгения</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form__row form__row--wide">
+              <div class="field">
+                <span class="v-label"><b>День</b></span>
+                <input type="date" name="date" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="v-label"><b>Время</b> · занятые окна вычеркнуты</span>
+              <div class="slots" id="slots" role="group" aria-label="Свободное время"></div>
+              <p class="slots-note" id="slotsnote">Сначала выберите день — покажем свободные окна.</p>
+            </div>
+
+            <label class="field">
+              <span class="v-label">Комментарий</span>
+              <textarea name="comment" placeholder="Например: короткая миндальная форма, цвет — нюд; снимать чужое покрытие"></textarea>
+            </label>
+
+            <div class="form__foot">
+              <button class="v-btn" type="submit">Записаться на <span id="chosentime">выбранное время</span></button>
+              <p class="form__hint">Нажимая «Записаться», вы соглашаетесь на звонок для подтверждения.</p>
+            </div>
+          </form>
+
+          <div class="done" id="done" role="status">
+            <h2 class="v-display nd">Вы записаны</h2>
+            <p id="donesummary"></p>
+            <p>Администратор подтвердит запись звонком. Если планы изменятся — перенесите окно тем же способом, телефон останется свободен.</p>
+            <p class="done__demo">Это демо-страница: заявка никуда не отправляется. На боевом сайте она попадала бы студии в мессенджер и в журнал записи.</p>
+            <button class="v-btn v-btn--ghost" type="button" id="again">Записаться ещё раз</button>
+          </div>
+        </div>
+
+        <aside class="aside">
+          <div class="sum">
+            <h2>Ваша запись</h2>
+            <dl>
+              <div><dt>Услуга</dt><dd id="sumservice" class="is-empty">не выбрана</dd></div>
+              <div><dt>День</dt><dd id="sumdate" class="is-empty">не выбран</dd></div>
+              <div><dt>Время</dt><dd id="sumtime" class="is-empty">не выбрано</dd></div>
+            </dl>
+          </div>
+
+          <div>
+            <span class="v-label">Как это работает</span>
+            <ul class="how" style="margin-top: var(--v-3);">
+              <li><span class="n">1</span><p><b>Выбираете окно на сайте</b> — вместо звонка и «приходите между записями».</p></li>
+              <li><span class="n">2</span><p><b>Студия видит запись в журнале</b> и готовит место и палитру к вашему приходу.</p></li>
+              <li><span class="n">3</span><p><b>Приходите к своему времени</b> — мастер принимает без очереди, по записи.</p></li>
+            </ul>
+          </div>
+
+          <div class="contacts">
+            <span><b>пр-т Астрахова, 5</b>, Мытищи</span>
+            <span>Ежедневно 10:00–22:00, по записи</span>
+            <a href="https://t.me/Exnails24" target="_blank" rel="noopener">Написать в Telegram</a>
+            <a href="tel:+79096380600">Позвонить: +7 (909) 638-06-00</a>
+            <a href="https://yandex.ru/maps/org/vedmy/69283846462/" target="_blank" rel="noopener">Как добраться: на Яндекс.Картах</a>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="foot">
+        <span>ВедьМы · Мытищах</span>
+        <span><a href="index.html">← На главную</a></span>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('book');
+  var slotsBox = document.getElementById('slots');
+  var slotsNote = document.getElementById('slotsnote');
+  var dateInput = form.elements.date;
+  var chosen = { time: null };
+
+  // --- день: от сегодня и на 30 дней вперёд
+  var today = new Date();
+  var fmt = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  dateInput.min = fmt(today);
+  var max = new Date(today); max.setDate(max.getDate() + 30);
+  dateInput.max = fmt(max);
+
+  // --- маска телефона
+  form.elements.phone.addEventListener('input', function (e) {
+    var d = e.target.value.replace(/\D/g, '');
+    if (d.charAt(0) === '8') d = '7' + d.slice(1);
+    if (d && d.charAt(0) !== '7') d = '7' + d;
+    d = d.slice(0, 11);
+    var p = d.slice(1), out = d ? '+7' : '';
+    if (p.length > 0) out += ' (' + p.slice(0, 3);
+    if (p.length >= 3) out += ')';
+    if (p.length > 3) out += ' ' + p.slice(3, 6);
+    if (p.length > 6) out += '-' + p.slice(6, 8);
+    if (p.length > 8) out += '-' + p.slice(8, 10);
+    e.target.value = out;
+  });
+
+  // --- окна: 10:00–21:00 каждый час (последний приём перед закрытием в 22:00);
+  //     занятость детерминирована от даты, чтобы сетка была живая, но стабильная
+  var TIMES = [];
+  (function () { var m = 10 * 60; while (m <= 21 * 60) { TIMES.push(String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0')); m += 60; } })();
+
+  function busyMask(dateStr) {
+    var h = 0;
+    for (var i = 0; i < dateStr.length; i++) h = (h * 31 + dateStr.charCodeAt(i)) >>> 0;
+    return TIMES.map(function (_, i) { h = (h * 1103515245 + 12345 + i) >>> 0; return (h % 10) < 4; });
+  }
+
+  var DAY = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+  var MONTH = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+
+  function renderSlots() {
+    slotsBox.innerHTML = '';
+    chosen.time = null;
+    document.getElementById('chosentime').textContent = 'выбранное время';
+    if (!dateInput.value) {
+      slotsNote.textContent = 'Сначала выберите день — покажем свободные окна.';
+      var st0 = document.getElementById('sumtime');
+      st0.textContent = 'не выбрано'; st0.classList.add('is-empty');
+      return;
+    }
+    var busy = busyMask(dateInput.value);
+    var free = 0;
+    TIMES.forEach(function (t, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = t; b.disabled = busy[i];
+      if (!busy[i]) free++;
+      b.addEventListener('click', function () {
+        slotsBox.querySelectorAll('.is-on').forEach(function (x) { x.classList.remove('is-on'); });
+        b.classList.add('is-on');
+        chosen.time = t;
+        document.getElementById('chosentime').textContent = t;
+        var st = document.getElementById('sumtime');
+        st.textContent = t; st.classList.remove('is-empty');
+      });
+      slotsBox.appendChild(b);
+    });
+    slotsNote.innerHTML = 'Свободно <b>' + free + '</b> из ' + TIMES.length + ' окон · работаем 10:00–22:00';
+  }
+
+  dateInput.addEventListener('change', function () {
+    renderSlots();
+    var d = new Date(dateInput.value + 'T12:00:00');
+    var sd = document.getElementById('sumdate');
+    if (dateInput.value) {
+      sd.textContent = DAY[d.getDay()] + ', ' + d.getDate() + ' ' + MONTH[d.getMonth()];
+      sd.classList.remove('is-empty');
+    } else { sd.textContent = 'не выбран'; sd.classList.add('is-empty'); }
+  });
+
+  form.elements.service.addEventListener('change', function () {
+    var ss = document.getElementById('sumservice');
+    ss.textContent = form.elements.service.value; ss.classList.remove('is-empty');
+  });
+
+  // --- отправка: проверка и подтверждение (демо)
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true;
+    ['name', 'phone', 'service', 'date'].forEach(function (n) {
+      var el = form.elements[n];
+      var bad = !el.value || (n === 'phone' && el.value.replace(/\D/g, '').length !== 11);
+      el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad) ok = false;
+    });
+    if (!chosen.time) ok = false;
+    if (!ok) {
+      if (!chosen.time && dateInput.value) slotsNote.innerHTML = 'Выберите <b>время</b> из свободных окон.';
+      var badEl = form.querySelector('[aria-invalid="true"]');
+      if (badEl) badEl.focus();
+      return;
+    }
+    var d = new Date(dateInput.value + 'T12:00:00');
+    var when = DAY[d.getDay()] + ', ' + d.getDate() + ' ' + MONTH[d.getMonth()] + ', ' + chosen.time;
+    document.getElementById('donesummary').innerHTML =
+      '<b>' + form.elements.name.value.trim() + '</b>, ' + when +
+      ' · ' + form.elements.service.value +
+      (form.elements.master.value && form.elements.master.value !== 'Любой свободный' ? ' · мастер: ' + form.elements.master.value : '');
+    form.style.display = 'none';
+    document.getElementById('done').classList.add('is-on');
+    window.scrollTo(0, 0);
+  });
+
+  document.getElementById('again').addEventListener('click', function () {
+    document.getElementById('done').classList.remove('is-on');
+    form.reset(); form.style.display = '';
+    renderSlots();
+    ['sumservice', 'sumdate', 'sumtime'].forEach(function (id) {
+      var el = document.getElementById(id);
+      el.textContent = id === 'sumservice' ? 'не выбрана' : 'не выбран' + (id === 'sumtime' ? 'о' : '');
+      el.classList.add('is-empty');
+    });
+  });
+})();
+</script>
+</body>
+</html>
