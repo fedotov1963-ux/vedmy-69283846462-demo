@@ -247,10 +247,13 @@
   .v-page #zapis .close { height: auto; min-height: 100svh; }
   @media (max-width: 480px) { .v-page .bar .index { display: none; } }
 
-  /* ---- лента работ: сетка вместо горизонтальной прокрутки ----------------- */
-  .v-page .gal__rail { display: grid; width: auto; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap: var(--v-5) var(--v-4); align-items: start; }
-  .v-page .gal__intro { grid-column: 1 / -1; width: auto; max-width: 44rem; padding-top: 0; padding-right: 0; }
+  /* ---- первый экран: всё по центру, помещается в один экран, фото крупные - */
+  .v-page .gal__rail { display: grid; width: auto; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--v-5) var(--v-4); align-items: start; }
+  @media (max-width: 860px) { .v-page .gal__rail { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .v-page .gal__intro { grid-column: 1 / -1; width: auto; max-width: 46rem; margin-inline: auto; padding-top: 0; padding-right: 0; display: grid; justify-items: center; text-align: center; }
+  .v-page .gal__intro h1 { max-width: 26ch; }
   .v-page .work { width: auto; min-width: 0; }
+  .v-page .work__card img { max-height: 40svh; object-fit: cover; }
   .v-page .pointer { display: none; }
 
   @media (max-width: 600px) {
