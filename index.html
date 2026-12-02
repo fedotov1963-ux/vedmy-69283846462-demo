@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://fedotov1963-ux.github.io/vedmy-69283846462-demo">
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27%23c8553d%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27%232e6f68%27/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/tenor-sans-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/onest-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vibe.css">
@@ -30,20 +30,20 @@
   @font-face { font-family: "Tenor Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/tenor-sans-400-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
   @font-face { font-family: "Tenor Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/tenor-sans-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-  html, body { margin: 0; background: #f6f2ec; }
+  html, body { margin: 0; background: #edf1f3; }
 
   /* ---- тема: шесть цветов, два шрифта ------------------------------------ */
   .v-page {
-    --v-canvas: #f6f2ec; --v-surface: #ffffff;
-    --v-ink: #1f1c1a; --v-ink-soft: #615a53;          /* 6,1:1 на бежевом */
-    --v-accent: #c8553d; --v-accent-ink: #fff8f3;
-    --v-accent-deep: #a8432d;                           /* акцент для мелкого текста */
+    --v-canvas: #edf1f3; --v-surface: #ffffff;
+    --v-ink: #1d242b; --v-ink-soft: #5f6a74;          /* 6,1:1 на бежевом */
+    --v-accent: #2e6f68; --v-accent-ink: #f2fbfa;
+    --v-accent-deep: #235850;                           /* акцент для мелкого текста */
     --v-font-display: "Tenor Sans", "Georgia", serif;
     --v-font-text: "Onest", "Segoe UI", system-ui, sans-serif;
-    --v-shadow-color: 78 52 36;
+    --v-shadow-color: 46 78 74;
     --v-e1: 0 1px 2px rgb(var(--v-shadow-color) / .08), 0 8px 22px rgb(var(--v-shadow-color) / .10);
     --v-e2: 0 2px 6px rgb(var(--v-shadow-color) / .10), 0 22px 54px rgb(var(--v-shadow-color) / .16);
-    --v-radius: 10px;
+    --v-radius: 8px;
     --v-track-tight: -0.01em;
     /* мелкие кегли не ниже 13 и 15 px */
     --v-t-xs: clamp(0.8125rem, 0.79rem + 0.15vw, 0.85rem);
@@ -62,7 +62,7 @@
   /* ---- шапка: марка, индекс, одна кнопка. Сплошная подложка с размытием --- */
   .bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: var(--v-4);
     padding: var(--v-3) var(--v-gutter);
-    background: rgb(246 242 236 / .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    background: rgb(237 241 243 / .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--v-hair); }
   .bar__mark { font-family: var(--v-font-display); font-size: var(--v-t-base); letter-spacing: .01em; text-decoration: none; display: inline-flex; align-items: center; gap: .5em; white-space: nowrap; }
   .bar__mark i { width: .5em; height: .5em; border-radius: 50%; background: var(--v-accent); display: inline-block; flex: none; }
@@ -240,11 +240,20 @@
   .zoom::backdrop { background: rgb(31 28 26 / .62); }
   .zoom img { max-width: min(92vw, 40rem); max-height: 88svh; width: auto; height: auto; border-radius: var(--v-radius); box-shadow: var(--v-e2); background: var(--v-surface); cursor: zoom-out; }
   .zoom__close { position: fixed; top: max(var(--v-4), env(safe-area-inset-top)); right: var(--v-gutter); width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--v-surface); color: var(--v-ink); box-shadow: var(--v-e1); font-size: 1.4rem; line-height: 1; display: grid; place-items: center; }
+
+  /* ==== статичный режим: без анимаций и закреплений сцен ================== */
+  .v-page [data-v-act="pan"], .v-page [data-v-act="pin"] { height: auto; }
+  .v-page [data-v-stage] { position: relative; height: auto; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+  .v-page #zapis .close { height: auto; min-height: 100svh; }
+  @media (max-width: 480px) { .v-page .bar .index { display: none; } }
+  @media (max-width: 600px) {
+    .v-page .bar__mark span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  }
 </style>
 </head>
 <body>
 <div class="v-page">
-  <span data-v-progress></span>
+  
 
   <header class="bar">
     <a class="bar__mark" href="#raboty"><i aria-hidden="true"></i><span>ВедьМы</span></a>
@@ -341,7 +350,7 @@
     <!-- 2 · УСЛУГИ И ЦЕНЫ: строки с линиями -->
     <section class="v-section v-section--tight" data-v-act="flow" id="ceny" aria-label="Услуги и цены">
       <div class="v-wrap services">
-        <div class="services__head" data-v-in data-v-stagger="60">
+        <div class="services__head">
           <span class="v-label">06 · Услуги и цены</span>
           <h2 class="v-display nd nd--lg">Цена названа до записи</h2>
           <p>В стоимость входит всё, что нужно для этой строки: обработка, покрытие, снятие старого. Доплата только за то, что вы выбрали сами.</p>
@@ -351,12 +360,12 @@
             <li><span><b>Цены как на карточке</b>: весь прайс в Яндекс.Картах, без сюрпризов</span></li>
           </ul>
         </div>
-        <figure class="services__fig" data-v-in>
+        <figure class="services__fig">
           <img src="assets/pedicure.webp" alt="Педикюр с красным покрытием, работа мастера студии" width="900" height="1200" loading="lazy">
           <figcaption><b>Педикюр-SMART тоже.</b> С покрытием гель-лак, 90 минут.</figcaption>
         </figure>
         <div class="services__list">
-          <ul class="rows" data-v-in data-v-stagger="50">
+          <ul class="rows">
             <li><h3>Маникюр без покрытия</h3><span class="time">60 минут</span><span class="price v-nums">1500&nbsp;₽</span><p>Комбинированный: аппарат и ножницы. Форма, кутикула, масло.</p></li>
             <li><h3>Маникюр с гель-лаком</h3><span class="time">90 минут</span><span class="price v-nums">2900&nbsp;₽</span><p>Однотонное покрытие любого цвета из палитры. Своё снятие при новом покрытии – без доплаты.</p></li>
             <li><h3>Маникюр с укреплением гелем</h3><span class="time">120 минут</span><span class="price v-nums">3200&nbsp;₽</span><p>Гель под покрытие или без цвета: для тонких и ломких ногтей.</p></li>
@@ -366,7 +375,7 @@
             <li><h3>Брови и ресницы</h3><span class="time">30–90 минут</span><span class="price v-nums">от 800&nbsp;₽</span><p>Архитектура и окрашивание бровей – 800 ₽, ламинирование – 1 600 ₽. Ресницы 1D–4D – от 2 900 ₽.</p></li>
             <li><h3>Снятие чужого покрытия</h3><span class="time">20 минут</span><span class="price v-nums">300&nbsp;₽</span><p>Снятие гель-лака без последующего покрытия – 300 ₽, снятие геля – 500 ₽. Аппаратом, без ацетона.</p></li>
           </ul>
-          <div class="cta" data-v-in>
+          <div class="cta">
             <a class="v-btn" href="https://t.me/Exnails24" target="_blank" rel="noopener">Записаться</a>
             <span>Напишите, что хотите сделать: назовём точную цену и свободное время на ближайшие три дня.</span>
           </div>
@@ -375,12 +384,12 @@
     </section>
 
     <!-- 3 · СТЕРИЛЬНОСТЬ И МАТЕРИАЛЫ -->
-    <section class="v-section" data-v-act="flow" data-v-drift="#faf7f2" id="sterilnost" aria-label="Стерильность и материалы">
+    <section class="v-section" data-v-act="flow" data-v-drift="#f1f5f6" id="sterilnost" aria-label="Стерильность и материалы">
       <div class="v-wrap clean">
         <figure class="clean__fig" data-v-reveal="left" data-v-reveal-at="0.12 0.5">
           <img src="assets/tools.webp" alt="Рабочий стол мастера: зеркало, лампа и материалы" width="1600" height="1000" loading="lazy">
         </figure>
-        <div class="clean__copy" data-v-in data-v-stagger="60">
+        <div class="clean__copy">
           <span class="v-label">07 · Чистота и уют</span>
           <h2 class="v-display nd nd--lg">"Уютно и по-домашнему"</h2>
           <ul class="facts">
@@ -398,9 +407,9 @@
     </section>
 
     <!-- 4 · МАСТЕР -->
-    <section class="v-section" data-v-act="flow" data-v-drift="#f6f2ec" id="master" aria-label="Мастер">
+    <section class="v-section" data-v-act="flow" data-v-drift="#edf1f3" id="master" aria-label="Мастер">
       <div class="v-wrap master">
-        <div class="master__copy" data-v-in data-v-stagger="70">
+        <div class="master__copy">
           <span class="v-label">08 · Мастер</span>
           <h2 class="v-display nd nd--lg">Мастера, к которым возвращаются</h2>
           <div class="lines">
@@ -422,9 +431,9 @@
     </section>
 
     <!-- 5 · ОТЗЫВЫ С ЯНДЕКС.КАРТ: только настоящие, целиком на слотах -->
-    <section class="v-section" data-v-act="flow" data-v-drift="#faf7f2" id="otzyvy" aria-label="Отзывы с Яндекс.Карт">
+    <section class="v-section" data-v-act="flow" data-v-drift="#f1f5f6" id="otzyvy" aria-label="Отзывы с Яндекс.Карт">
       <div class="v-wrap reviews">
-        <div class="reviews__head" data-v-in data-v-stagger="60">
+        <div class="reviews__head">
           <div>
             <span class="v-label">09 · Отзывы</span>
             <h2 class="v-display nd nd--lg">Что пишут на Яндекс.Картах</h2>
@@ -435,7 +444,7 @@
             <span><span class="v-soft">116 отзывов</span> · <a href="https://yandex.ru/maps/org/vedmy/69283846462/" target="_blank" rel="noopener">Читать все отзывы</a></span>
           </div>
         </div>
-        <ul class="reviews__list" data-v-in data-v-stagger="90">
+        <ul class="reviews__list">
           <li class="reviews__item reviews__item--big">
             <p class="reviews__text">«Делаю здесь и маникюр, и педикюр, всё аккуратно, спокойно и без спешки. Мастер Евгения внимательная, постоянно уточняла, удобно ли, всё ли нравится. Маникюр получился ровный и чистый, покрытие идеальное. Педикюр - вообще отдельное удовольствие. В студии уютно, чисто и как-то по-домашнему комфортно, время пролетело незаметно.»</p>
             <p class="reviews__meta"><b>Ксения Логинова</b> · 10 февраля · <span class="reviews__stars reviews__stars--sm" style="--r: 5" role="img" aria-label="оценка 5 из 5"></span></p>

@@ -37,7 +37,7 @@
 (function () {
   "use strict";
   var W = window, D = document;
-  var RM = W.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var RM = true; // статичный режим: все анимации и закрепления отключены
   var FINE = W.matchMedia("(hover: hover) and (pointer: fine)").matches;
   // на тач-устройствах лента (pan) листается пальцем как обычная горизонтальная прокрутка
   var COARSE = W.matchMedia("(pointer: coarse)").matches;
@@ -114,7 +114,7 @@
   function Act(el) {
     this.el = el;
     this.type = el.getAttribute("data-v-act") || "flow";
-    this.pinned = this.type === "pin" || (this.type === "pan" && !COARSE);
+    this.pinned = !RM && (this.type === "pin" || (this.type === "pan" && !COARSE));
     this.span = num(el.getAttribute("data-v-span"), 2);
     if (this.pinned) el.style.setProperty("--v-span", this.span);
     this.stage = el.querySelector("[data-v-stage]");
